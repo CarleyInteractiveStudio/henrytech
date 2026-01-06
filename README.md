@@ -1,2 +1,0 @@
-# henrytech
-boutik henrytech

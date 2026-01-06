@@ -1,76 +1,79 @@
 <!DOCTYPE html>
-<html lang="ht">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boutik HenryTech</title>
-
-  <!-- Estilos principales -->
-  <link rel="stylesheet" href="estilos.css" />
-
-  <!-- Supabase CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henry Tech</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <header>
+        <h1>Henry Tech</h1>
+    </header>
 
-  <!-- Modal de privacidad al cargar -->
-  <div id="politicaPrivacidad" class="modal">
-    <div class="contenido fadeIn">
-      <h2>🔐 Politik Konfidansyalite</h2>
-      <p>Boutik HenryTech kenbe enfòmasyon ou avèk sekirite. Pa gen okenn enfòmasyon pèsonèl ki itilize pou lòt rezon ke achte oswa kontak.</p>
-      <button onclick="aceptarPrivacidad()">Aksepte</button>
+    <main>
+        <section id="starlink-section">
+            <h2>Starlink</h2>
+            <div class="product-grid" id="starlink-products"></div>
+        </section>
+
+        <section id="perfumes-section">
+            <h2>Perfumes</h2>
+            <div class="product-grid" id="perfumes-products"></div>
+        </section>
+
+        <section id="celulares-section">
+            <h2>Celulares</h2>
+            <div class="product-grid" id="celulares-products"></div>
+        </section>
+
+        <section id="laptops-section">
+            <h2>Laptops</h2>
+            <div class="product-grid" id="laptops-products"></div>
+        </section>
+
+        <section id="accesorios-section">
+            <h2>Accesorios</h2>
+            <div class="product-grid" id="accesorios-products"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contacto: <a href="mailto:harryfrancois5@outlook.com">harryfrancois5@outlook.com</a> | WhatsApp: +509 34 00 0824</p>
+    </footer>
+
+    <!-- Modal Structure (Hidden by default) -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div id="modal-body">
+                <!-- Product details will be injected here by JavaScript -->
+            </div>
+            <div class="request-button-container">
+                <button id="request-button">Hacer una solicitud</button>
+                <div id="request-options" class="request-options">
+                    <a id="email-link" href="mailto:harryfrancois5@outlook.com?subject=Solicitud de producto">Por Correo</a>
+                    <a id="whatsapp-link" href="https://wa.me/50934000824?text=Hola, estoy interesado en un producto." target="_blank">Por WhatsApp</a>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <!-- Encabezado -->
-  <header>
-    <h1>🏪 Byenveni nan HenryTech</h1>
-    <p id="saludoHeader">Byenveni!</p>
+    <!-- Product Card Template (for cloning) -->
+    <template id="product-card-template">
+        <div class="product-card">
+            <div class="product-image">
+                <img src="" alt="Producto">
+                <span class="special-badge">OFERTA</span>
+            </div>
+            <h3 class="product-name">Nombre del Producto</h3>
+            <div class="product-price">
+                <span class="current-price"></span>
+                <span class="original-price"></span>
+            </div>
+        </div>
+    </template>
 
-    <div id="authButtons">
-      <button onclick="mostrarRegistro()">🆕 Kreye Kont</button>
-      <button onclick="mostrarLogin()">🔐 Konekte</button>
-    </div>
-
-    <div id="userPanelButton" style="display:none;">
-      <button onclick="toggleMenuUsuario()">👤 <span id="userEmail"></span></button>
-    </div>
-
-    <div id="menuUsuario" style="display:none; text-align:center; margin-top:1rem;"></div>
-  </header>
-
-  <!-- Formulario de Registro -->
-  <section id="formRegistro" class="auth fadeIn" style="display:none;">
-    <h2>🆕 Enskri</h2>
-    <form onsubmit="registrarUsuario(event)">
-      <input type="email" id="emailReg" placeholder="Imèl ou" required />
-      <input type="password" id="passReg" placeholder="Modpas ou" required />
-      <button type="submit">Kreye Kont</button>
-    </form>
-    <button onclick="volverMenu()">↩️ Retounen</button>
-  </section>
-
-  <!-- Formulario de Login -->
-  <section id="formLogin" class="auth fadeIn" style="display:none;">
-    <h2>🔑 Konekte</h2>
-    <form onsubmit="iniciarSesion(event)">
-      <input type="email" id="emailLogin" placeholder="Imèl ou" required />
-      <input type="password" id="passLogin" placeholder="Modpas ou" required />
-      <button type="submit">Konekte</button>
-    </form>
-    <button onclick="volverMenu()">↩️ Retounen</button>
-  </section>
-
-  <!-- Catálogo dinámico -->
-  <section id="catalogoProductos" class="fadeIn"></section>
-
-  <!-- Panel del Usuario (confirmación) -->
-  <div id="userPanel"></div>
-
-  <!-- Panel del Carrito -->
-  <div id="panelCarrito" style="display:none;"></div>
-
-  <!-- Script principal -->
-  <script src="script.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
